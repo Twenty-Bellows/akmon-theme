@@ -1,0 +1,15 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Invert Stack",
+	"slug": "invert-stack",
+	"blockTypes": [ "core/columns" ],
+	"styles": {
+		"@mobile": {
+			"css": "&:not(.is-not-stacked-on-mobile){flex-direction:column-reverse;}"
+		},
+		"@tablet": {
+			"css": "&:not(.is-not-stacked-on-mobile){flex-direction:column-reverse;}"
+		}
+	}
+}

@@ -1,0 +1,28 @@
+/*
+Theme Name: Akmon
+Author: Twenty Bellows
+Author URI: https://twentybellows.com
+Description: A block theme for starting a new site, with ready-made sections and pages you can edit and reuse. It's made to work with Pattern Builder.
+Version: 1.0.0
+Requires at least: 7.1
+Tested up to: 7.2
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: akmon
+*/
+
+/* Respect the visitor's motion preference — every animation this theme gains must honor it. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+/* WordPress adds a top margin to direct children of .wp-site-blocks; the footer band sits flush. */
+.wp-site-blocks > footer {
+	margin-block-start: 0;
+}

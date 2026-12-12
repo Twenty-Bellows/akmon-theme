@@ -1,0 +1,20 @@
+{
+	"name": "akmon-theme",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Akmon, a WordPress block theme from Twenty Bellows.",
+	"author": "Twenty Bellows",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"server:start": "wp-env start",
+		"server:stop": "wp-env stop",
+		"wp-env": "wp-env",
+		"build": "wp-scripts build",
+		"watch": "wp-scripts start",
+		"package": "rm -rf release && mkdir -p release/akmon && rsync -a --exclude-from=.distignore ./ release/akmon/ && cd release && zip -qr akmon.zip akmon"
+	},
+	"devDependencies": {
+		"@wordpress/env": "^12.0.0",
+		"@wordpress/scripts": "^34.0.0"
+	}
+}

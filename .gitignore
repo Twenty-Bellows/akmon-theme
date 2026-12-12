@@ -1,0 +1,8 @@
+node_modules/
+release/
+*.map
+*.log
+.DS_Store
+.env
+.wp-env.override.json
+.vscode/settings.json

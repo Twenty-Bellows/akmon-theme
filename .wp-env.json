@@ -1,0 +1,18 @@
+{
+	"core": null,
+	"port": 8460,
+	"testsEnvironment": false,
+	"plugins": [
+		"https://downloads.wordpress.org/plugin/pattern-builder.zip"
+	],
+	"mappings": {
+		"wp-content/themes/akmon": "."
+	},
+	"lifecycleScripts": {
+		"afterStart": "wp-env run cli wp theme activate akmon"
+	},
+	"config": {
+		"WP_ENVIRONMENT_TYPE": "local",
+		"WP_DEVELOPMENT_MODE": "all"
+	}
+}
