@@ -11,18 +11,3 @@ License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: akmon
 */
-
-/* Respect the visitor's motion preference — every animation this theme gains must honor it. */
-@media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after {
-		animation-duration: 0.01ms !important;
-		transition-duration: 0.01ms !important;
-	}
-}
-
-/* WordPress adds a top margin to direct children of .wp-site-blocks; the footer band sits flush. */
-.wp-site-blocks > footer {
-	margin-block-start: 0;
-}

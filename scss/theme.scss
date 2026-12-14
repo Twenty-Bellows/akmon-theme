@@ -7,3 +7,20 @@
 // width), as a partial under styles/ scoped to the variation's is-style-*
 // class — and every partial must be listed here with @use or it ships without
 // any CSS.
+
+// Respect the visitor's motion preference. Every animation this theme gains
+// has to honor it.
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+	}
+}
+
+// WordPress adds a top margin to direct children of .wp-site-blocks. When a
+// template puts the footer there, keep it flush with what's above it.
+.wp-site-blocks > footer {
+	margin-block-start: 0;
+}
