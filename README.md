@@ -13,6 +13,10 @@ The name is Greek for anvil. In the Iliad, Hephaestus gets his twenty bellows bl
 
 The text is lorem ipsum and the images are a single placeholder, ready for you to swap out.
 
+## Installing it
+
+Download `akmon.zip` from the [latest release](https://github.com/Twenty-Bellows/akmon-theme/releases/latest) and upload it in WordPress under Appearance > Themes. To update a site, upload the newer zip and WordPress offers to replace the version that's there.
+
 ## What a site needs
 
 Akmon needs WordPress 7.1 or later, and it's at its best on 7.2. On 7.1 every feature card shows the same icon, and the editor shows an error where the icon goes. The rest of the card works, and the right icons appear once the site is on 7.2.
@@ -44,3 +48,15 @@ To test against a local copy of Pattern Builder, add a `.wp-env.override.json`:
 	"plugins": [ "../pattern-builder" ]
 }
 ```
+
+## Releasing a new version
+
+Set the new version in `style.css`, `package.json` and `package-lock.json`, and merge that into `main`. Then tag it:
+
+```bash
+git switch main && git pull
+git tag v1.0.1
+git push origin v1.0.1
+```
+
+GitHub builds the theme and publishes a release with `akmon.zip` attached. If you'd rather write the release on GitHub, create it there with the same kind of tag and the zip is added to it. The build stops if the tag doesn't match the version in `style.css` and `package.json`.
