@@ -1,0 +1,60 @@
+name: Release
+
+# Push a version tag such as v1.0.1 and this builds the theme, then attaches
+# akmon.zip to the GitHub release for that tag. It creates the release if there
+# isn't one, so a release made by hand on GitHub gets its zip too.
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Check the tag matches the theme's version
+        run: |
+          theme="$(sed -n 's/^Version:[[:space:]]*//p' style.css)"
+          package="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "v$theme" ] || [ "$TAG" != "v$package" ]; then
+            echo "::error::The tag is $TAG, style.css says $theme and package.json says $package. They have to match."
+            exit 1
+          fi
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Package
+        run: npm run package
+
+      # The file name stays the same in every release, so
+      # releases/latest/download/akmon.zip is always the newest version.
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" release/akmon.zip --clobber
+          else
+            gh release create "$TAG" release/akmon.zip --verify-tag --title "Akmon ${TAG#v}" --generate-notes
+          fi
