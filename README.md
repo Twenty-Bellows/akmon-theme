@@ -2,7 +2,7 @@
 
 ![The Akmon home page on a desktop screen and a phone, with a large headline beside a photo of an anvil](.github/images/akmon.png)
 
-Akmon is a WordPress block theme from [Twenty Bellows](https://twentybellows.com). It's a starting point for new sites, and it requires the [Synced Patterns for Themes](https://wordpress.org/plugins/synced-patterns-for-themes/) plugin.
+Akmon is a WordPress block theme from [Twenty Bellows](https://twentybellows.com). It's a starting point for new sites, and it works without any plugins. If you want to use the synced patterns that come with it, you'll need [Synced Patterns for Themes](https://wordpress.org/plugins/synced-patterns-for-themes/), which is free.
 
 The name is Greek for anvil. In the Iliad, Hephaestus gets his twenty bellows blowing, then sets the great anvil on its block and starts to work.
 
@@ -37,7 +37,7 @@ Download `akmon.zip` from the [latest release](https://github.com/Twenty-Bellows
 
 Akmon needs WordPress 7.1 or later, and it's at its best on 7.2. On 7.1 every feature card shows the same icon, and the editor shows an error where the icon goes. The rest of the card works, and the right icons appear once the site is on 7.2.
 
-Install [Synced Patterns for Themes](https://wordpress.org/plugins/synced-patterns-for-themes/) on any site that uses Akmon, and keep it active. It's our free plugin that lets the sections put their own words and images into the shared elements. Without it, every feature card, price tier and team member shows the same placeholder text.
+To use the synced patterns that come with Akmon, install [Synced Patterns for Themes](https://wordpress.org/plugins/synced-patterns-for-themes/) and keep it active. It's our free plugin that lets the sections put their own words and images into the shared elements. The features, pricing, testimonials, team, FAQ, contact, stats and latest posts sections use them, and so do the ready-made pages. Without the plugin, every feature card, price tier and team member shows the same placeholder text. The hero, logo strip, media and text, call to action and page header don't need it.
 
 [Pattern Builder](https://wordpress.org/plugins/pattern-builder/) is for developing the theme, so keep it on your development site and off the live one. It already includes what Synced Patterns for Themes does, so you don't need both while you're working.
 
