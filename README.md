@@ -1,5 +1,7 @@
 # Akmon
 
+![The Akmon home page on a desktop screen and a phone, with a large headline beside a photo of an anvil](.github/images/akmon.png)
+
 Akmon is a WordPress block theme from [Twenty Bellows](https://twentybellows.com). It's a starting point for new sites, and it requires the [Synced Patterns for Themes](https://wordpress.org/plugins/synced-patterns-for-themes/) plugin.
 
 The name is Greek for anvil. In the Iliad, Hephaestus gets his twenty bellows blowing, then sets the great anvil on its block and starts to work.
@@ -11,7 +13,21 @@ The name is Greek for anvil. In the Iliad, Hephaestus gets his twenty bellows bl
 - **Elements:** the repeated parts, like a feature card or a team member. They're synced patterns, so you change the design once and every place that uses it follows.
 - **Styles:** Bright, Earthy and Serious, as separate color and typography variations.
 
+You'll find the sections, pages and elements in the Site Editor, under Patterns.
+
+![The Patterns screen in the Site Editor, with a preview of every pattern that comes with Akmon](.github/images/patterns.png)
+
+When you're building a page, they're in the block inserter too.
+
+![The WordPress editor with Akmon's sections listed beside the page](.github/images/editor.png)
+
 The text is lorem ipsum and the images are a single placeholder, ready for you to swap out.
+
+![The home, about, pricing and contact pages as they come with the theme](.github/images/pages.png)
+
+Each style has its own colors and fonts, and you can mix the colors of one with the fonts of another.
+
+![The same home page in the Bright, Earthy and Serious styles](.github/images/styles.png)
 
 ## Installing it
 
