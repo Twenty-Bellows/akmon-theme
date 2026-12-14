@@ -15,7 +15,7 @@ The text is lorem ipsum and the images are a single placeholder, ready for you t
 
 ## What a site needs
 
-Akmon needs WordPress 7.2 or later. Earlier versions can't change the icon from one feature card to the next, so every card shows the same one.
+Akmon needs WordPress 7.1 or later, and it's at its best on 7.2. On 7.1 every feature card shows the same icon, and the editor shows an error where the icon goes. The rest of the card works, and the right icons appear once the site is on 7.2.
 
 Install [Synced Patterns for Themes](https://wordpress.org/plugins/synced-patterns-for-themes/) on any site that uses Akmon, and keep it active. It's our free plugin that lets the sections put their own words and images into the shared elements. Without it, every feature card, price tier and team member shows the same placeholder text.
 
