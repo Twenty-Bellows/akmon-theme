@@ -59,6 +59,8 @@ Edit patterns with Pattern Builder where you can, so the markup stays valid in t
 
 `AGENTS.md` tells an agent what it needs to know to work on the theme, and `CLAUDE.md` points Claude Code to it. With the site running, `.mcp.json` gives an agent Pattern Builder's tools.
 
+For photos, the `pexels` skill in `.claude/skills/pexels/` lets an agent find free photos on [Pexels](https://www.pexels.com) and save them into `assets/images/`, sized for where they go and with their credits recorded. It needs a [Pexels API key](https://www.pexels.com/api/), which is free. Copy `.env.example` to `.env` and put your key after `PEXELS_API_KEY=`. Git ignores `.env`, and the release zip leaves it out.
+
 To test against a local copy of Pattern Builder, add a `.wp-env.override.json`:
 
 ```json
@@ -75,7 +77,7 @@ Akmon is a template repository, so you can make a new theme from it with your ow
 npm run init-project
 ```
 
-It asks for the theme's name, its slug, and the author and author URI, which start out as Twenty Bellows. Then it renames everything that carries Akmon's name: the theme in `style.css`, the text domain, every `akmon/` pattern and `akmon_` category, the folder WordPress uses, the release zip and the footer credit. It writes a README for the new theme, swaps the screenshot for a plain one that says the theme was crafted from Akmon, deletes Akmon's README pictures, and deletes itself. `AGENTS.md`, `CLAUDE.md` and `.mcp.json` come along, with `AGENTS.md` describing the new theme. Run it before you start WordPress for the first time, and then `npm install` and `npm run server:start` as usual.
+It asks for the theme's name, its slug, and the author and author URI, which start out as Twenty Bellows. Then it renames everything that carries Akmon's name: the theme in `style.css`, the text domain, every `akmon/` pattern and `akmon_` category, the folder WordPress uses, the release zip and the footer credit. It writes a README for the new theme, swaps the screenshot for a plain one that says the theme was crafted from Akmon, deletes Akmon's README pictures, and deletes itself. `AGENTS.md`, `CLAUDE.md`, `.mcp.json` and the Pexels skill come along, with `AGENTS.md` describing the new theme. Run it before you start WordPress for the first time, and then `npm install` and `npm run server:start` as usual.
 
 To skip the questions, give it the answers:
 

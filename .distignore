@@ -3,6 +3,8 @@
 /AGENTS.md
 /CLAUDE.md
 /.distignore
+/.env
+/.env.example
 /.git
 /.github
 /.gitignore

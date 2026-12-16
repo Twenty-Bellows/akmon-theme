@@ -104,6 +104,14 @@ What matters most:
 - **See it.** `render-pattern` returns a `page` URL that shows the pattern inside the theme's template.
 - **Files written by hand skip every check above**, so match slot names yourself and validate before you commit.
 
+## Photos
+
+When a pattern needs a photograph, use the `pexels` skill in `.claude/skills/pexels/`. Claude Code finds it on its own; any other agent can read its `SKILL.md`. It searches Pexels, lets you look at the candidates, and saves the chosen photo into `assets/images/` as a WebP sized for where it goes, with its credit in `assets/images/credits.json`.
+
+It needs a Pexels API key as `PEXELS_API_KEY` in `.env`, which git ignores and the release zip leaves out. `.env.example` shows the line. Never print `.env` or the key, and never commit either. If the key isn't set, ask the person to add one: it's free at https://www.pexels.com/api/.
+
+The placeholders are there on purpose, so swap one for a photo only when you're asked to.
+
 ## On a live site
 
 A live site runs Synced Patterns for Themes, not Pattern Builder. Without one of them, every element on the site shows its own placeholder copy instead of what the section gave it. To see the theme the way a live site does, turn Pattern Builder off locally and back on when you're done:
