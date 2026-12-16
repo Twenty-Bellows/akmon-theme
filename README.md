@@ -65,6 +65,24 @@ To test against a local copy of Pattern Builder, add a `.wp-env.override.json`:
 }
 ```
 
+## Starting your own theme from Akmon
+
+Akmon is a template repository, so you can make a new theme from it with your own name on it. On GitHub, choose **Use this template** to make a new repository from Akmon, then clone yours and run this in it:
+
+```bash
+npm run init-project
+```
+
+It asks for the theme's name, its slug, and the author and author URI, which start out as Twenty Bellows. Then it renames everything that carries Akmon's name: the theme in `style.css`, the text domain, every `akmon/` pattern and `akmon_` category, the folder WordPress uses, the release zip and the footer credit. It writes a README for the new theme, deletes Akmon's README pictures, and deletes itself. Run it before you start WordPress for the first time, and then `npm install` and `npm run server:start` as usual.
+
+To skip the questions, give it the answers:
+
+```bash
+npm run init-project -- --name "Forge" --slug forge --author "Jane Smith" --author-uri https://example.com
+```
+
+If you cloned this repository instead of using the template, your copy still has Akmon's history and points at Akmon on GitHub. `rm -rf .git && git init` starts it over.
+
 ## Releasing a new version
 
 Set the new version in `style.css`, `package.json` and `package-lock.json`, and merge that into `main`. Then tag it:

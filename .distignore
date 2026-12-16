@@ -6,6 +6,7 @@
 /.vscode
 /.wp-env.json
 /.wp-env.override.json
+/init-project.js
 /node_modules
 /package.json
 /package-lock.json

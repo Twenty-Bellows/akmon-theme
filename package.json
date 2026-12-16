@@ -6,6 +6,7 @@
 	"author": "Twenty Bellows",
 	"license": "GPL-2.0-or-later",
 	"scripts": {
+		"init-project": "node init-project.js",
 		"server:start": "wp-env start",
 		"server:stop": "wp-env stop",
 		"wp-env": "wp-env",
