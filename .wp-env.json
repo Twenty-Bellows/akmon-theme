@@ -3,7 +3,9 @@
 	"port": 8460,
 	"testsEnvironment": false,
 	"plugins": [
-		"https://downloads.wordpress.org/plugin/pattern-builder.zip"
+		"https://downloads.wordpress.org/plugin/pattern-builder.zip",
+		"https://downloads.wordpress.org/plugin/synced-patterns-for-themes.zip",
+		"https://downloads.wordpress.org/plugin/mcp-adapter.zip"
 	],
 	"mappings": {
 		"wp-content/themes/akmon": "."

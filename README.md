@@ -39,7 +39,7 @@ Akmon needs WordPress 7.1 or later, and it's at its best on 7.2. On 7.1 every fe
 
 To use the synced patterns that come with Akmon, install [Synced Patterns for Themes](https://wordpress.org/plugins/synced-patterns-for-themes/) and keep it active. It's our free plugin that lets the sections put their own words and images into the shared elements. The features, pricing, testimonials, team, FAQ, contact, stats and latest posts sections use them, and so do the ready-made pages. Without the plugin, every feature card, price tier and team member shows the same placeholder text. The hero, logo strip, media and text, call to action and page header don't need it.
 
-[Pattern Builder](https://wordpress.org/plugins/pattern-builder/) is for developing the theme, so keep it on your development site and off the live one. It already includes what Synced Patterns for Themes does, so you don't need both while you're working.
+[Pattern Builder](https://wordpress.org/plugins/pattern-builder/) is for developing the theme, so keep it on your development site and off the live one. It does the same job as Synced Patterns for Themes, which stays idle while Pattern Builder is active.
 
 ## Working on the theme
 
@@ -50,12 +50,14 @@ npm install
 npm run server:start
 ```
 
-That runs WordPress at http://localhost:8460 with Akmon and Pattern Builder active. The repository is called `akmon-theme`, but WordPress sees the theme as `akmon`, and every pattern name starts with `akmon/`.
+That runs WordPress at http://localhost:8460 with Akmon active, along with Pattern Builder, Synced Patterns for Themes, and MCP Adapter, which lets an agent use Pattern Builder's tools. The repository is called `akmon-theme`, but WordPress sees the theme as `akmon`, and every pattern name starts with `akmon/`.
 
 - `npm run build` compiles `src/` and `scss/` into `build/`, which we commit. `npm run watch` does the same as you edit.
 - `npm run package` writes an installable `release/akmon.zip`.
 
-Edit patterns with Pattern Builder where you can, so the markup stays valid in the editor.
+Edit patterns with Pattern Builder where you can, so the markup stays valid in the editor. To see the theme the way a live site does, turn Pattern Builder off with `npm run wp-env run cli wp plugin deactivate pattern-builder`, and back on with `activate`.
+
+`AGENTS.md` tells an agent what it needs to know to work on the theme, and `CLAUDE.md` points Claude Code to it. With the site running, `.mcp.json` gives an agent Pattern Builder's tools.
 
 To test against a local copy of Pattern Builder, add a `.wp-env.override.json`:
 
@@ -73,7 +75,7 @@ Akmon is a template repository, so you can make a new theme from it with your ow
 npm run init-project
 ```
 
-It asks for the theme's name, its slug, and the author and author URI, which start out as Twenty Bellows. Then it renames everything that carries Akmon's name: the theme in `style.css`, the text domain, every `akmon/` pattern and `akmon_` category, the folder WordPress uses, the release zip and the footer credit. It writes a README for the new theme, deletes Akmon's README pictures, and deletes itself. Run it before you start WordPress for the first time, and then `npm install` and `npm run server:start` as usual.
+It asks for the theme's name, its slug, and the author and author URI, which start out as Twenty Bellows. Then it renames everything that carries Akmon's name: the theme in `style.css`, the text domain, every `akmon/` pattern and `akmon_` category, the folder WordPress uses, the release zip and the footer credit. It writes a README for the new theme, swaps the screenshot for a plain one that says the theme was crafted from Akmon, deletes Akmon's README pictures, and deletes itself. `AGENTS.md`, `CLAUDE.md` and `.mcp.json` come along, with `AGENTS.md` describing the new theme. Run it before you start WordPress for the first time, and then `npm install` and `npm run server:start` as usual.
 
 To skip the questions, give it the answers:
 

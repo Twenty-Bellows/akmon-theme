@@ -34,7 +34,7 @@ const FRESH_VERSION = '1.0.0';
 
 // Only these are searched for Akmon's name and slug. Fonts, images and the
 // screenshot are left alone.
-const TEXT_EXTENSIONS = new Set( [ '.php', '.html', '.json', '.css', '.scss', '.js', '.yml', '.yaml' ] );
+const TEXT_EXTENSIONS = new Set( [ '.php', '.html', '.json', '.css', '.scss', '.js', '.yml', '.yaml', '.md' ] );
 
 // Never searched, wherever they are.
 const SKIP_NAMES = new Set( [ '.git', 'node_modules' ] );
@@ -44,6 +44,7 @@ const SKIP_NAMES = new Set( [ '.git', 'node_modules' ] );
 const SKIP_PATHS = new Set( [
 	'release',
 	path.join( '.github', 'images' ),
+	path.join( '.github', 'template' ),
 	SELF,
 	'README.md',
 	'style.css',
@@ -51,8 +52,17 @@ const SKIP_PATHS = new Set( [
 	'package-lock.json',
 ] );
 
-// The pictures in Akmon's README, which nothing else uses, and this script.
-const DELETE = [ path.join( '.github', 'images' ), SELF ];
+// Copied into place before anything is deleted: the new theme's screenshot,
+// which says where it came from, replaces Akmon's.
+const COPY = [ [ path.join( '.github', 'template', 'screenshot.png' ), 'screenshot.png' ] ];
+
+// The pictures in Akmon's README, which nothing else uses, the files copied
+// out above, and this script.
+const DELETE = [ path.join( '.github', 'images' ), path.join( '.github', 'template' ), SELF ];
+
+// Text between these markers is about Akmon itself, such as how to maintain it
+// as a template, and is removed from the new theme along with the markers.
+const AKMON_ONLY = /<!-- akmon-only -->[\s\S]*?<!-- \/akmon-only -->(?:\s*\n|\s*$)/g;
 
 const HELP = `Turns this copy of Akmon into a new theme.
 
@@ -296,17 +306,28 @@ function plan( answers ) {
 	// every name and the text domain change together, as they do here.
 	const categoryPrefix = slug.replace( /-/g, '_' );
 
-	const swap = ( text, { html = false } = {} ) =>
-		text
+	// Akmon's name and slug change everywhere. Its author only changes where
+	// the theme credits its author (the markup and the package description), so
+	// a mention of Twenty Bellows' plugins elsewhere stays as it is.
+	const swap = ( text, { credit = false } = {} ) => {
+		let swapped = text
+			.replace( AKMON_ONLY, '' )
 			.replace( /\bakmon_/g, () => `${ categoryPrefix }_` )
 			.replace( /\bakmon\b/g, () => slug )
-			.replace( /\bAkmon\b/g, () => name )
-			.replace( /href="https:\/\/twentybellows\.com\/?"/g, () => `href="${ escapeHtml( authorUri ) }"` )
-			.replace( /\bTwenty Bellows\b/g, () => ( html ? escapeHtml( author ) : author ) );
+			.replace( /\bAkmon\b/g, () => name );
+		if ( credit === 'html' ) {
+			swapped = swapped
+				.replace( /href="https:\/\/twentybellows\.com\/?"/g, () => `href="${ escapeHtml( authorUri ) }"` )
+				.replace( /\bTwenty Bellows\b/g, () => escapeHtml( author ) );
+		} else if ( credit === 'text' ) {
+			swapped = swapped.replace( /\bTwenty Bellows\b/g, () => author );
+		}
+		return swapped;
+	};
 
 	for ( const file of textFiles() ) {
 		const before = read( file );
-		const after = swap( before, { html: [ '.php', '.html' ].includes( path.extname( file ) ) } );
+		const after = swap( before, { credit: [ '.php', '.html' ].includes( path.extname( file ) ) && 'html' } );
 		if ( after !== before ) {
 			writes.set( file, after );
 		}
@@ -333,7 +354,7 @@ function plan( answers ) {
 	pkg.version = FRESH_VERSION;
 	pkg.author = author;
 	if ( typeof pkg.description === 'string' ) {
-		pkg.description = swap( pkg.description );
+		pkg.description = swap( pkg.description, { credit: 'text' } );
 	}
 	if ( pkg.scripts ) {
 		delete pkg.scripts[ 'init-project' ];
@@ -366,7 +387,11 @@ function plan( answers ) {
 
 	writes.set( 'README.md', readme( answers ) );
 
-	return { writes, deletes: DELETE.filter( exists ) };
+	return {
+		writes,
+		copies: COPY.filter( ( [ from ] ) => exists( from ) ),
+		deletes: DELETE.filter( exists ),
+	};
 }
 
 function readme( { name, slug, author, authorUri } ) {
@@ -385,7 +410,7 @@ ${ title } needs WordPress ${ requires || '7.1' } or later.
 
 To use the synced patterns that come with it, install [Synced Patterns for Themes](https://wordpress.org/plugins/synced-patterns-for-themes/) and keep it active. Without it, every feature card, price tier and team member shows the same placeholder text.
 
-[Pattern Builder](https://wordpress.org/plugins/pattern-builder/) is for developing the theme, so keep it on your development site and off the live one. It already includes what Synced Patterns for Themes does, so you don't need both while you're working.
+[Pattern Builder](https://wordpress.org/plugins/pattern-builder/) is for developing the theme, so keep it on your development site and off the live one. It does the same job as Synced Patterns for Themes, which stays idle while Pattern Builder is active.
 
 ## Working on the theme
 
@@ -396,15 +421,17 @@ npm install
 npm run server:start
 \`\`\`
 
-That runs WordPress at http://localhost:${ port } with ${ title } and Pattern Builder active. WordPress sees the theme as \`${ slug }\`, and every pattern name starts with \`${ slug }/\`.
+That runs WordPress at http://localhost:${ port } with ${ title } active, along with Pattern Builder, Synced Patterns for Themes, and MCP Adapter, which lets an agent use Pattern Builder's tools. WordPress sees the theme as \`${ slug }\`, and every pattern name starts with \`${ slug }/\`.
 
 - \`npm run build\` compiles \`src/\` and \`scss/\` into \`build/\`, which we commit. \`npm run watch\` does the same as you edit.
 - \`npm run package\` writes an installable \`release/${ slug }.zip\`.
 - \`npm run server:stop\` stops WordPress when you're done.
 
-Edit patterns with Pattern Builder where you can, so the markup stays valid in the editor.
+Edit patterns with Pattern Builder where you can, so the markup stays valid in the editor. To see the theme the way a live site does, turn Pattern Builder off with \`npm run wp-env run cli wp plugin deactivate pattern-builder\`, and back on with \`activate\`.
 
-\`screenshot.png\` is still ${ AKMON.name }'s. Once the theme has a look of its own, replace it with a 1200 × 900 picture of it, and that's what WordPress shows under Appearance > Themes.
+\`AGENTS.md\` tells an agent what it needs to know to work on the theme, and \`CLAUDE.md\` points Claude Code to it. With the site running, \`.mcp.json\` gives an agent Pattern Builder's tools.
+
+\`screenshot.png\` says the theme was crafted from ${ AKMON.name }. Once the theme has a look of its own, replace it with a 1200 × 900 picture of it: that's what WordPress shows under Appearance > Themes.
 
 ## Releasing a new version
 
@@ -424,11 +451,15 @@ GitHub builds the theme and publishes a release with \`${ slug }.zip\` attached.
 /* Doing it                                                                  */
 /* ------------------------------------------------------------------------ */
 
-function apply( { writes, deletes } ) {
+function apply( { writes, copies, deletes } ) {
 	console.log( '' );
 	for ( const [ file, contents ] of writes ) {
 		fs.writeFileSync( path.join( ROOT, file ), contents, 'utf8' );
 		console.log( `  Updated  ${ file }` );
+	}
+	for ( const [ from, to ] of copies ) {
+		fs.copyFileSync( path.join( ROOT, from ), path.join( ROOT, to ) );
+		console.log( `  Replaced ${ to }` );
 	}
 	for ( const target of deletes ) {
 		fs.rmSync( path.join( ROOT, target ), { recursive: true, force: true } );
@@ -504,7 +535,6 @@ async function main() {
 	console.log( '  npm install' );
 	console.log( '  npm run server:start' );
 	console.log( `  and open http://localhost:${ port }` );
-	console.log( `\nscreenshot.png still shows ${ AKMON.name }. Replace it once your theme has a look of its own.` );
 
 	if ( stillAkmonsRepository() ) {
 		console.log( `\nThis folder still has ${ AKMON.name }'s git history and points at its repository on GitHub.` );

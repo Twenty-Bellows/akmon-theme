@@ -1,0 +1,8 @@
+{
+	"mcpServers": {
+		"pattern-builder": {
+			"command": "npx",
+			"args": [ "wp-env", "run", "cli", "wp", "mcp-adapter", "serve", "--server=pattern-builder", "--user=admin" ]
+		}
+	}
+}
