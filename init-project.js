@@ -431,6 +431,8 @@ Edit patterns with Pattern Builder where you can, so the markup stays valid in t
 
 \`AGENTS.md\` tells an agent what it needs to know to work on the theme, and \`CLAUDE.md\` points Claude Code to it. With the site running, \`.mcp.json\` gives an agent Pattern Builder's tools.
 
+For photos, the \`pexels\` skill in \`.claude/skills/pexels/\` lets an agent find free photos on [Pexels](https://www.pexels.com) and save them into \`assets/images/\`, sized for where they go and with their credits recorded. It needs a [Pexels API key](https://www.pexels.com/api/), which is free. Copy \`.env.example\` to \`.env\` and put your key after \`PEXELS_API_KEY=\`. Git ignores \`.env\`, and the release zip leaves it out.
+
 \`screenshot.png\` says the theme was crafted from ${ AKMON.name }. Once the theme has a look of its own, replace it with a 1200 × 900 picture of it: that's what WordPress shows under Appearance > Themes.
 
 ## Releasing a new version
