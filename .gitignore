@@ -6,3 +6,7 @@ release/
 .env
 .wp-env.override.json
 .vscode/settings.json
+
+# Pattern Builder's guides, installed from the running site by get-authoring-guide
+/.claude/skills/pattern-author/
+/.claude/skills/design-reproduction/
