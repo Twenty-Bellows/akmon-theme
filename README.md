@@ -6,6 +6,70 @@ Akmon is a WordPress block theme from [Twenty Bellows](https://twentybellows.com
 
 The name is Greek for anvil. In the Iliad, Hephaestus gets his twenty bellows blowing, then sets the great anvil on its block and starts to work.
 
+## Quickstart
+
+Here's how to make a new theme from Akmon and have Claude Code build a site with it. You'll need Node 22.13 or later, Docker, and [Claude Code](https://claude.com/claude-code).
+
+Make a repository of your own from Akmon. On GitHub, choose **Use this template**, then **Create a new repository**, and clone it. The GitHub CLI does both at once:
+
+```bash
+gh repo create skate-o-rama --template Twenty-Bellows/akmon-theme --private --clone
+cd skate-o-rama
+```
+
+Give the theme its name. `init-project` asks for the name, the slug and the author, and renames everything to match. For the prompt below, call it Skate O Rama. Then commit what it changed, so the agent's work starts from a clean copy:
+
+```bash
+npm run init-project
+git add -A
+git commit -m "Start Skate O Rama from Akmon"
+```
+
+The agent finds photos on Pexels, so it needs a Pexels API key. You can get one free at [pexels.com/api](https://www.pexels.com/api/). Copy `.env.example` to `.env` and put your key after `PEXELS_API_KEY=`. Git ignores `.env`, so the key stays on your machine.
+
+```bash
+cp .env.example .env
+```
+
+Install what the theme needs and start WordPress:
+
+```bash
+npm install
+npm run server:start
+```
+
+The site is at http://localhost:8460, and you can sign in with `admin` and `password`.
+
+With the site running, start Claude Code in the theme's folder:
+
+```bash
+claude
+```
+
+It'll ask whether to use the `pattern-builder` server in `.mcp.json`. That's how it reaches Pattern Builder, so you'll want to allow it. Then ask it to install Pattern Builder's skills:
+
+```text
+Install Pattern Builder's skills.
+```
+
+That saves Pattern Builder's `pattern-author` and `design-reproduction` guides in `.claude/skills/`, where Claude Code picks them up. Git ignores them, because they come from the site and match the Pattern Builder you're running. The Pexels skill comes with the theme.
+
+Now tell it what to build. Here's a prompt to start from:
+
+```text
+Turn this theme into the site for Skate O Rama, a family roller skating rink with open skate sessions, birthday parties, lessons and theme nights. Make up the details.
+
+Give it a 1980s look, with neon colors and a glow on the cards. Use photos from Pexels.
+
+Create the site's pages with each page pattern's blocks in the page itself, so the rink's staff can edit them there. All of the pages share one page template.
+
+This is a new local site, so replace its sample content. Work on a branch, and leave your changes uncommitted.
+
+Before you change anything, show me your plan and what you need me to decide.
+```
+
+The last line has it show you its plan and its questions before it changes anything. There's more on each part of this under [Starting your own theme from Akmon](#starting-your-own-theme-from-akmon) and [Working on the theme](#working-on-the-theme).
+
 ## What's in it
 
 - **Sections:** hero, logo strip, features, media and text, stats, testimonials, team, pricing, FAQ, call to action, contact, latest posts and a page header.
@@ -43,7 +107,7 @@ To use the synced patterns that come with Akmon, install [Synced Patterns for Th
 
 ## Working on the theme
 
-You'll need Node and Docker.
+You'll need Node 22.13 or later and Docker.
 
 ```bash
 npm install

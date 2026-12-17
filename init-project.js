@@ -414,7 +414,7 @@ To use the synced patterns that come with it, install [Synced Patterns for Theme
 
 ## Working on the theme
 
-You'll need Node and Docker.
+You'll need Node 22.13 or later and Docker.
 
 \`\`\`bash
 npm install
